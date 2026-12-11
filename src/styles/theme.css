@@ -1,71 +1,72 @@
 /*
  * DESIGN TOKENS (Tailwind v4 @theme)
  * ---------------------------------------------------------------
- * Every colour, font, radius and type size used in the project is
- * defined here. Components use only these tokens
- * (e.g. bg-surface, text-ink, text-h2, rounded-image).
- *
- * STATUS: PROVISIONAL. The colour palette and fonts are placeholders
- * until the client's brand identity is supplied. Change the values here,
- * not in components. Documented in docs/DESIGN.md.
+ * Matched to the reference site's visual system at the client's request:
+ * oat/sand neutrals, deep teal ink, orange accent, teal secondary,
+ * Newsreader + Hanken Grotesk + Caveat. Documented in docs/DESIGN.md.
+ * Components use only these tokens.
  */
 
 @theme {
-  /* Colour: provisional palette */
-  --color-surface: #f7f3ec; /* main page background, warm ivory */
-  --color-surface-alt: #ede6da; /* alternating section background */
-  --color-surface-raised: #fffdf9; /* cards on surface */
-  --color-ink: #1e2b30; /* primary text and dark sections */
-  --color-ink-soft: #3c4a4f; /* body copy */
-  --color-ink-mute: #6b777b; /* captions, meta (min. 14px on surface) */
-  --color-line: #d9d0c1; /* borders and dividers */
-  --color-accent: #9a5b3f; /* primary CTA, links, highlights */
-  --color-accent-strong: #7d4631; /* accent hover/pressed */
-  --color-on-accent: #fffdf9;
-  --color-support: #2f5d57; /* secondary accent, used sparingly */
-  --color-on-ink: #f7f3ec; /* text on dark (ink) sections */
-  --color-on-ink-soft: #c9d1cf;
+  /* Colour */
+  --color-surface: #f5f1e9; /* oat: page background */
+  --color-surface-alt: #e9e2d4; /* sand: alternate sections, footer */
+  --color-surface-raised: #fcfaf5; /* paper: cards */
+  --color-ink: #14343a; /* headings, dark bands */
+  --color-ink-soft: #3b4c50; /* body copy */
+  --color-ink-mute: #6f7e80; /* struck-through words, captions */
+  --color-ink-faint: #8a9596;
+  --color-line: #dbd4c5;
+  --color-accent: #e55e34; /* orange: primary CTA, strike bar, sticker */
+  --color-accent-lift: #ec7652; /* hover */
+  --color-accent-strong: #cc4f28; /* pressed */
+  --color-accent-deep: #b23f1c; /* handwritten notes, links on light */
+  --color-on-accent: #0b1d21; /* dark text on orange */
+  --color-support: #0396a6; /* teal: highlight, photo slab */
+  --color-support-deep: #066d78; /* teal ground */
+  --color-on-ink: #f5f1e9;
+  --color-on-ink-soft: #b9c9cb;
+  --color-on-ink-line: #2c4f54;
 
-  /* Typography: variables are injected by next/font (src/config/fonts.ts) */
+  /* Typography: variables injected by next/font (src/config/fonts.ts) */
   --font-display: var(--font-display-family), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-sans-family), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: var(--font-hand-family), "Segoe Script", cursive;
 
-  /* Fluid type scale (mobile → desktop) */
-  --text-display: clamp(2.75rem, 6.5vw, 6rem);
-  --text-display--line-height: 1.02;
+  /* Fluid type scale */
+  --text-display: clamp(3rem, 8.5vw, 8rem);
+  --text-display--line-height: 0.96;
   --text-display--letter-spacing: -0.03em;
-  --text-h1: clamp(2.5rem, 5vw, 4.5rem);
-  --text-h1--line-height: 1.05;
-  --text-h1--letter-spacing: -0.025em;
-  --text-h2: clamp(2rem, 3.6vw, 3.25rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.02em;
-  --text-h3: clamp(1.5rem, 2.4vw, 2rem);
-  --text-h3--line-height: 1.2;
+  --text-h1: clamp(3rem, 7vw, 6.5rem);
+  --text-h1--line-height: 0.98;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(2.1rem, 4.6vw, 4rem);
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: clamp(1.4rem, 2.4vw, 2.05rem);
+  --text-h3--line-height: 1.12;
   --text-h3--letter-spacing: -0.015em;
-  --text-h4: clamp(1.2rem, 1.6vw, 1.375rem);
-  --text-h4--line-height: 1.3;
-  --text-lead: clamp(1.125rem, 1.4vw, 1.3125rem);
-  --text-lead--line-height: 1.6;
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.7;
-  --text-eyebrow: 0.8125rem;
+  --text-h4: clamp(1.2rem, 1.6vw, 1.45rem);
+  --text-h4--line-height: 1.2;
+  --text-lead: clamp(1.15rem, 1.45vw, 1.35rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1.15rem;
+  --text-body--line-height: 1.6;
+  --text-eyebrow: 0.8rem;
   --text-eyebrow--line-height: 1.4;
   --text-eyebrow--letter-spacing: 0.14em;
 
-  /* Radii */
+  /* Radii: the reference uses one small radius everywhere */
   --radius-image: 4px;
-  --radius-card: 12px;
+  --radius-card: 4px;
   --radius-pill: 999px;
 
-  /* Elevation (soft and rarely used) */
-  --shadow-soft: 0 2px 4px rgb(30 43 48 / 0.04), 0 24px 48px -24px rgb(30 43 48 / 0.22);
+  --shadow-soft: 0 2px 4px rgb(43 39 35 / 0.05), 0 30px 60px -30px rgb(43 39 35 / 0.28);
 
-  /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout */
-  --container-site: 80rem; /* 1280px content width */
-  --container-wide: 92.5rem; /* 1480px for full-bleed-ish layouts */
-  --container-prose: 42rem; /* ~68ch reading measure */
+  --container-site: 92.5rem; /* 1480px */
+  --container-wide: 92.5rem;
+  --container-prose: 42rem;
 }

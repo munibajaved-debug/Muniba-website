@@ -67,7 +67,7 @@ export default function AboutPage() {
         <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {serviceGroups.map((group, i) => (
             <li key={group.slug} className="border-t-2 border-accent pt-6">
-              <p className="text-eyebrow font-semibold text-accent uppercase">Step {i + 1}</p>
+              <p className="text-eyebrow font-semibold text-accent-deep uppercase">Step {i + 1}</p>
               <Heading level={3} size="h4" className="mt-3">
                 {group.title}
               </Heading>

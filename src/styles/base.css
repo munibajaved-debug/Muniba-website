@@ -28,7 +28,9 @@
   h4 {
     color: var(--color-ink);
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -53,23 +55,94 @@
   width: 100%;
   max-width: var(--container-site);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1.25rem, 5vw, 6rem);
 }
 
 @utility container-wide {
   width: 100%;
   max-width: var(--container-wide);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1.25rem, 5vw, 6rem);
 }
 
 /* Vertical rhythm for page sections. Use via <Section>. */
 @utility section-y {
-  padding-block: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(5rem, 10vw, 11rem);
 }
 
 @utility section-y-tight {
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+}
+
+/*
+ * Headline devices (from the reference design):
+ * .strike: muted word with an orange bar drawn through it
+ * .hl:     teal highlighter block behind a word
+ * Both draw in on load; reduced motion shows them instantly.
+ */
+@utility strike {
+  position: relative;
+  white-space: nowrap;
+  color: var(--color-ink-mute);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: -0.04em;
+    right: -0.04em;
+    top: 54%;
+    height: 0.1em;
+    background: var(--color-accent);
+    border-radius: 2px;
+    transform-origin: left center;
+    animation: draw-x 0.55s var(--ease-out-soft) 0.2s both;
+  }
+}
+
+@utility hl {
+  position: relative;
+  z-index: 0;
+  font-style: normal;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -0.08em;
+    right: -0.08em;
+    bottom: 0.04em;
+    height: 0.58em;
+    background: color-mix(in srgb, var(--color-support) 44%, transparent);
+    border-radius: 3px;
+    z-index: -1;
+    transform-origin: left center;
+    animation: draw-x 0.6s var(--ease-out-soft) 0.55s both;
+  }
+}
+
+/* On dark bands the highlighter turns orange, as in the reference. */
+.bg-ink .hl::before {
+  background: rgb(236 118 82 / 0.35);
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Infinite marquee: content is duplicated once; translate by half. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
 }
 
 /* Scroll-reveal. JS adds .is-visible (see hooks/useInView). */

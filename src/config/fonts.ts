@@ -1,25 +1,27 @@
 /**
- * PROVISIONAL typefaces. Swap these two imports once the client's brand
- * fonts are confirmed. Components never reference a font by name: they use
- * the `font-display` / `font-sans` utilities, which read the CSS variables
- * set here (see src/styles/theme.css).
- *
- * For licensed (non-Google) fonts, place the files in /public/fonts and
- * switch to `next/font/local`.
+ * Typefaces matched to the reference design: Newsreader (display serif),
+ * Hanken Grotesk (body/UI) and Caveat (handwritten notes only).
+ * Components use the font-display / font-sans / font-hand utilities.
  */
-import { Manrope, Source_Serif_4 } from "next/font/google";
+import { Caveat, Hanken_Grotesk, Newsreader } from "next/font/google";
 
-export const fontDisplay = Source_Serif_4({
+export const fontDisplay = Newsreader({
   subsets: ["latin"],
   variable: "--font-display-family",
   display: "swap",
   style: ["normal", "italic"],
 });
 
-export const fontSans = Manrope({
+export const fontSans = Hanken_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans-family",
   display: "swap",
 });
 
-export const fontVariables = `${fontDisplay.variable} ${fontSans.variable}`;
+export const fontHand = Caveat({
+  subsets: ["latin"],
+  variable: "--font-hand-family",
+  display: "swap",
+});
+
+export const fontVariables = `${fontDisplay.variable} ${fontSans.variable} ${fontHand.variable}`;

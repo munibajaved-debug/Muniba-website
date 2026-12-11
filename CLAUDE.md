@@ -14,7 +14,7 @@ Read this file **before every development task** in this repository. Then read t
 
 ## 1. What this project is
 
-A premium, conversion-focused **personal-brand website** for a client (details pending). Its quality and structural benchmark is **rachellounds.com.au**: editorial typography, photography-led, warm and calm, clear "book a call" style conversion path. **We never copy the benchmark's branding, copy, images or identity.**
+A premium, conversion-focused **personal-brand website** for a client (details pending). Its quality and structural benchmark is **rachellounds.com.au**: editorial typography, photography-led, warm and calm, clear "book a call" style conversion path. At the client's request the **visual style matches the benchmark** (palette, fonts, layout devices); its copy, logo and photos are never used.
 
 **Client:** Muniba Javed, who manages LinkedIn for founders and operators. **Source of truth for facts:** `Muniba LinkedIn Portfolio.docx`, mapped into `src/content/site-content.ts`.
 
@@ -74,7 +74,7 @@ Full detail: `docs/TECHNICAL_ARCHITECTURE.md`.
 - Generous fluid whitespace; constrained measures; asymmetric 12-column layouts.
 - One primary CTA site-wide, paired with a softer secondary.
 - Calm motion: one easing curve, fades/rises only, reduced-motion respected.
-- **Colours and fonts are provisional.** Change them only in `theme.css` / `fonts.ts`.
+- Colours and fonts match the reference design. Change them only in `theme.css` / `fonts.ts`.
 
 ## 7. Responsive requirements
 

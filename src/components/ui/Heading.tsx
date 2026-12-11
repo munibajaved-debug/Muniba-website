@@ -25,13 +25,13 @@ const sizeClass: Record<Size, string> = {
 /**
  * Keeps semantics (level) separate from appearance (size), so the outline
  * stays correct while the design stays flexible. Wrap a word in <em> for the
- * italic display accent.
+ * teal highlighter, or <s> for the orange strike-through (reference devices).
  */
 export function Heading({ level, size, id, className, children }: HeadingProps) {
   const Tag = `h${level}` as const;
   const visual = size ?? (`h${level}` as Size);
   return (
-    <Tag id={id} className={cn(sizeClass[visual], "font-display [&_em]:text-accent [&_em]:italic", className)}>
+    <Tag id={id} className={cn(sizeClass[visual], "font-display [&_em]:hl [&_s]:strike [&_s]:no-underline", className)}>
       {children}
     </Tag>
   );

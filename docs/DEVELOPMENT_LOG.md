@@ -4,6 +4,16 @@ Newest entries first. Add an entry for every meaningful working session: what ch
 
 ---
 
+## 2026-12-12: Restyle to match the reference
+
+- Client feedback: the look didn't follow the reference. Tokens now mirror its CSS (colours, Newsreader/Hanken Grotesk/Caveat, type scale, 1480px container, section rhythm, 4px radius, shadow).
+- New: `Hero` (strike + highlight headline, handwritten note, 4:5 frame with teal slab, rotated sticker, round stamp) and `Marquee` (orange band of Muniba's service names).
+- Restyled: Button (orange pill with dark text; secondary = text + arrow), Header (solid oat, serif/italic wordmark, centred links), dark CTA band, StatsBand, sand Footer. Heading `<em>` = teal highlight, `<s>` = orange strike.
+- Small orange labels use `accent-deep` for contrast.
+- Verified: check + build pass; hero checked at 390/1024/1440/1920 (2-line headline on desktop like the reference).
+
+---
+
 ## 2026-12-12: Split into its own project
 
 - Muniba's site moved out of `~/personal-brand-site` (which belongs to a different client) into this standalone repo `~/muniba-website`, with fresh git history.

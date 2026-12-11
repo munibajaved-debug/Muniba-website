@@ -8,7 +8,7 @@ export function ClientList({ clients }: { clients: ClientProfile[] }) {
         <li key={client.name} className="grid gap-3 py-8 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <p className="font-display text-h4 text-ink">{client.name}</p>
-            <p className="mt-1 text-eyebrow font-semibold text-accent uppercase">{client.industry}</p>
+            <p className="mt-1 text-eyebrow font-semibold text-accent-deep uppercase">{client.industry}</p>
           </div>
           <p className="md:col-span-6">{client.description}</p>
           {client.linkedin && (

@@ -1,20 +1,24 @@
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Hero } from "@/components/sections/Hero";
+import { Marquee } from "@/components/sections/Marquee";
 import { StatsBand } from "@/components/sections/StatsBand";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Figure } from "@/components/ui/Figure";
 import { Heading } from "@/components/ui/Heading";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { siteConfig } from "@/config/site";
-import { about, analyticsCharts, clients, headlineStats, industries, serviceGroups } from "@/content/site-content";
+import { about, analyticsCharts, clients, headlineStats, serviceGroups } from "@/content/site-content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "LinkedIn management for founders and operators",
   path: "/",
 });
+
+/** Marquee phrases: Muniba's own service names from her portfolio. */
+const marqueeItems = serviceGroups.flatMap((g) => g.items.map((i) => i.title));
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -30,46 +34,25 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
-      {/* Hero */}
-      <Section spacing="none" className="pt-10 pb-20 lg:pt-16 lg:pb-28" labelledBy="hero-title">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <Eyebrow>{about.role}</Eyebrow>
-            <Heading level={1} size="display" id="hero-title" className="mt-6">
-              Your expertise, <em>on LinkedIn</em>, every week.
-            </Heading>
-            <p className="mt-8 max-w-[50ch] text-lead">{about.intro}</p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Button href={siteConfig.primaryCta.href} size="lg">
-                {siteConfig.primaryCta.label}
-              </Button>
-              <Button href="/results" variant="secondary" size="lg">
-                See the results
-              </Button>
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            {/* PLACEHOLDER: replace with a real portrait of Muniba (next/image, priority). */}
-            <ImagePlaceholder
-              label="Portrait of Muniba, 4:5"
-              ratio="4 / 5"
-              className="mx-auto max-w-md lg:max-w-none"
-            />
-          </div>
-        </div>
-      </Section>
+      <Hero
+        title={
+          <>
+            Real expertise.
+            <br />
+            <span className="lg:whitespace-nowrap">
+              <s>No time.</s> <em>Handled.</em>
+            </span>
+          </>
+        }
+        lead={about.intro}
+        primary={siteConfig.primaryCta}
+        secondary={{ label: "See the results", href: "/results" }}
+        note="from scratch, or already posting"
+        sticker="LinkedIn manager"
+        stamp="Muniba Javed"
+      />
 
-      {/* Industries strip */}
-      <section aria-label="Industries" className="border-y border-line">
-        <div className="container-wide flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-10">
-          <p className="shrink-0 text-eyebrow font-semibold text-ink-mute uppercase">Clients in</p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2 font-display text-h4 text-ink">
-            {industries.map((industry) => (
-              <li key={industry}>{industry}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Marquee label="What I handle" items={marqueeItems} />
 
       {/* Intro */}
       <Section labelledBy="intro-title">

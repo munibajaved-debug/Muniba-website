@@ -1,6 +1,8 @@
 # Design System
 
-> **Status: PROVISIONAL.** The structure, spacing, components and interaction rules are firm. **Colours and fonts are placeholders** until the client's brand identity is supplied. All values live in [`src/styles/theme.css`](../src/styles/theme.css) and [`src/config/fonts.ts`](../src/config/fonts.ts). Change them there and nowhere else.
+> **2026-12-12 update:** At the client's request the visual system now **matches the reference site** (rachellounds.com.au): oat `#F5F1E9` / sand `#E9E2D4` / paper `#FCFAF5` neutrals, ink `#14343A`, orange `#E55E34` (dark `#0B1D21` text on it), teal `#0396A6`; Newsreader 600 headings, Hanken Grotesk body, Caveat notes; 4px radius everywhere; hero strike/highlight devices, photo slab + sticker, orange marquee, dark CTA band, sand footer. Muniba's own copy is used throughout; the reference's text, logo and photos are not. Source of truth: `src/styles/theme.css`. Sections below describing the earlier provisional palette are superseded where they conflict.
+>
+> **Status (original): PROVISIONAL.** The structure, spacing, components and interaction rules are firm. **Colours and fonts are placeholders** until the client's brand identity is supplied. All values live in [`src/styles/theme.css`](../src/styles/theme.css) and [`src/config/fonts.ts`](../src/config/fonts.ts). Change them there and nowhere else.
 >
 > The live reference for every token is the internal style guide at `/styleguide` (noindexed).
 
@@ -234,6 +236,7 @@ Structure inspired by the benchmark's conversion flow. Final sections depend on 
 
 ## Changelog
 
-| Date       | Change                                                                       |
-| ---------- | ---------------------------------------------------------------------------- |
-| 2026-12-11 | Initial provisional design system created from reference analysis (Phase 1). |
+| Date       | Change                                                                                             |
+| ---------- | -------------------------------------------------------------------------------------------------- |
+| 2026-12-11 | Initial provisional design system created from reference analysis (Phase 1).                       |
+| 2026-12-12 | Restyled to match the reference: palette, fonts, buttons, hero devices, marquee, CTA band, footer. |

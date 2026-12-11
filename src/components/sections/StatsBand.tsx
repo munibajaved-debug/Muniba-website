@@ -8,18 +8,20 @@ type StatsBandProps = {
   id?: string;
 };
 
-/** Dark credibility band with large figures. Figures must be real and sourced. */
+/** Dark credibility band: orange top rules, big serif figures (reference style). Figures must be real. */
 export function StatsBand({ stats, title = "What the work has produced", id = "stats-title" }: StatsBandProps) {
   return (
     <Section tone="ink" labelledBy={id}>
-      <Heading level={2} size="h3" id={id}>
+      <Heading level={2} id={id} className="max-w-[18ch]">
         {title}
       </Heading>
-      <dl className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col border-t border-on-ink/20 pt-6">
-            <dt className="order-2 mt-3 max-w-[30ch] text-[0.9375rem]">{stat.label}</dt>
-            <dd className="order-1 font-display text-h2 text-on-ink">{stat.value}</dd>
+          <div key={stat.label} className="flex flex-col border-t-2 border-accent-lift pt-5">
+            <dt className="order-2 mt-3 max-w-[24ch] text-on-ink-soft">{stat.label}</dt>
+            <dd className="order-1 font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-none font-semibold tracking-[-0.02em] text-on-ink [font-variant-numeric:lining-nums]">
+              {stat.value}
+            </dd>
           </div>
         ))}
       </dl>

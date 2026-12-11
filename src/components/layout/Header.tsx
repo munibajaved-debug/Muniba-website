@@ -52,26 +52,25 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 transition-[background-color,box-shadow] duration-300",
-        // No backdrop-blur while the menu is open: backdrop-filter makes the header the
-        // containing block for the fixed-position mobile menu and collapses it.
-        open
-          ? "bg-surface shadow-[0_1px_0_var(--color-line)]"
-          : scrolled
-            ? "bg-surface/95 shadow-[0_1px_0_var(--color-line)] backdrop-blur"
-            : "bg-transparent",
+        // Solid oat background (as in the reference). No backdrop-filter: it would
+        // collapse the fixed-position mobile menu.
+        "bg-surface",
+        scrolled || open ? "shadow-[0_1px_0_var(--color-line)]" : "",
       )}
     >
-      <div className="container-wide flex h-18 items-center justify-between gap-6 lg:h-22">
+      <div className="container-wide flex h-19 items-center justify-between gap-6">
         <Link
           href="/"
-          className="font-display text-2xl tracking-tight text-ink"
+          className="shrink-0 font-display text-[1.75rem] leading-none tracking-[-0.02em] text-ink"
           aria-label={`${siteConfig.name}, home`}
         >
-          {siteConfig.name}
+          {/* PLACEHOLDER wordmark until Muniba's logo is supplied */}
+          <span className="font-bold">Muniba</span>
+          <span className="font-normal italic">Javed</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
-          <ul className="flex items-center gap-8">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-between gap-9 pl-12 lg:flex">
+          <ul className="mx-auto flex items-center gap-10">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -87,7 +86,9 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <Button href={siteConfig.primaryCta.href}>{siteConfig.primaryCta.label}</Button>
+          <Button href={siteConfig.primaryCta.href} size="lg">
+            {siteConfig.primaryCta.label}
+          </Button>
         </nav>
 
         <button
@@ -118,7 +119,7 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 top-18 bottom-0 overflow-y-auto bg-surface lg:hidden"
+        className="fixed inset-x-0 top-19 bottom-0 overflow-y-auto bg-surface lg:hidden"
       >
         <nav aria-label="Mobile" className="container-site flex min-h-full flex-col gap-10 py-10">
           <ul className="flex flex-col gap-1">

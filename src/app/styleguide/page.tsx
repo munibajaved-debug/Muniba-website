@@ -60,7 +60,7 @@ export default function StyleguidePage() {
         </Heading>
         <div className="mt-8 space-y-6">
           <p className="font-display text-display text-ink">
-            Display <em className="text-accent">accent</em>
+            Display <em className="hl">highlight</em> <s className="strike no-underline">strike</s>
           </p>
           <p className="font-display text-h1 text-ink">Heading 1</p>
           <p className="font-display text-h2 text-ink">Heading 2</p>
