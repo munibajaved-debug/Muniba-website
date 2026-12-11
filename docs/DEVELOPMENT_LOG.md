@@ -1,0 +1,64 @@
+# Development Log
+
+Newest entries first. Add an entry for every meaningful working session: what changed, why, and what is next.
+
+---
+
+## 2026-12-12: Split into its own project
+
+- Muniba's site moved out of `~/personal-brand-site` (which belongs to a different client) into this standalone repo `~/muniba-website`, with fresh git history.
+- Package renamed to `muniba-website`.
+
+---
+
+## 2026-12-11: Pages built from Muniba's portfolio
+
+**Client:** Muniba Javed (LinkedIn management for founders and operators). Source material: `Muniba LinkedIn Portfolio.docx`.
+
+**Done**
+
+- Pages: Home, About, Services, Results (results & case studies), Contact. Nav, sitemap and per-page metadata updated; Person JSON-LD on Home.
+- All copy lives in `src/content/site-content.ts`. Facts, figures, services and client details come only from the portfolio; headlines are light rewrites of its wording.
+- New sections: `PageHero`, `StatsBand`, `ServiceGroups`, `ClientList`, `CtaBand`. New UI: `Figure` (framed screenshot), `ContentPlaceholder` (visible "content pending" block).
+- Screenshots used (in `public/images/results/`): four analytics charts, two top-post screenshots (Jay Varman, Navin Ramharak) and one sample weekly report (Ayda Ahmed). The charts are not attributed to a client because the document doesn't say whose they are.
+- Screenshots deliberately **not** used: outreach/lead lists, content calendars, connection trackers and the approval doc. They contain third-party names, LinkedIn URLs and internal client working files.
+- `siteConfig` gained `bookingUrl`. The Contact page and footer render email/booking/LinkedIn automatically once set.
+
+**Verified**
+
+- `npm run check` and `npm run build` pass; all routes are static.
+- Screenshots at 1440px and 390px for all five pages; no horizontal overflow; lazy-loaded images confirmed loading on scroll.
+
+**Placeholders remaining:** portrait photos (Home, About), Muniba's story (About), contact details (Contact, footer), case studies & testimonials (Results), pricing (Services, optional), brand identity (colours/fonts/logo still provisional).
+
+---
+
+## 2026-12-11: Phase 1 foundation
+
+**Done**
+
+- Studied the benchmark (rachellounds.com.au): section flow, type pairing (serif display + grotesk body), warm neutral + deep ink + one warm accent, 4px image radius, pill buttons, fluid `clamp()` spacing, single easing curve. Recorded in `docs/DESIGN.md`. Its branding, copy and assets are not reused.
+- Scaffolded Next.js 16.5.1 (App Router, Turbopack, Cache Components, Partial Prefetching), React 19.3, TypeScript 5, Tailwind CSS 4.3 with `src/` layout and the `@/*` alias.
+- Created design tokens (`src/styles/theme.css`), base styles (`src/styles/base.css`) and provisional fonts (Source Serif 4 + Manrope, in `src/config/fonts.ts`).
+- Built primitives: `Container`, `Section`, `Header` (sticky, scroll state, accessible full-screen mobile menu), `Footer`, `SkipLink`, `Button`, `Heading`, `Eyebrow`, `ImagePlaceholder`; hook `useInView`; helpers `cn`, `buildMetadata`.
+- SEO: metadata helper, `robots.ts` and noindex meta until `NEXT_PUBLIC_SITE_INDEXABLE=true`, `sitemap.ts`, 404 page.
+- Holding home page plus internal `/styleguide` (noindex).
+- Added Prettier with Tailwind class sorting, plus `typecheck`, `format` and `check` scripts. ESLint ignores `_`-prefixed unused vars.
+- Wrote docs, CLAUDE.md, README and the `website-development` skill.
+- Initialised a standalone git repo with an initial commit. No remote, nothing pushed.
+
+**Verified**
+
+- `npm run check` passes (typecheck, lint, Prettier).
+- `npm run build` passes; all routes prerender statically.
+- Visual check (Playwright) at 1440px and 390px: home, styleguide and mobile menu.
+- `robots.txt` disallows all and pages emit `noindex, nofollow` by default.
+
+**Issues found & fixed**
+
+- The mobile menu panel was invisible when opened: the header's `backdrop-filter` became the containing block for the `position: fixed` panel. Blur is now removed while the menu is open.
+- Cache Components rejects `new Date()` during prerender, so the footer year comes from a `"use cache"` function.
+
+**Next**
+
+- Waiting on client materials (see `CONTENT_REQUIREMENTS.md`) and the GitHub repository URL.
