@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { mainNav, siteConfig, socialLinks } from "@/config/site";
+import { cn } from "@/lib/utils";
 
 /**
  * Light sand footer (reference style): wordmark + positioning + socials,
@@ -33,7 +34,7 @@ export async function Footer() {
             )}
           </div>
 
-          <nav aria-label="Footer" className="md:col-span-3 md:col-start-8">
+          <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
             <p className="mb-1.5 font-display text-[1.45rem] leading-tight font-semibold text-ink">Explore</p>
             <ul>
               {mainNav.map((item) => (
@@ -46,12 +47,12 @@ export async function Footer() {
             </ul>
           </nav>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <p className="mb-1.5 font-display text-[1.45rem] leading-tight font-semibold text-ink">Contact</p>
             <ul>
               {siteConfig.email ? (
                 <li>
-                  <a href={`mailto:${siteConfig.email}`} className={linkClass}>
+                  <a href={`mailto:${siteConfig.email}`} className={cn(linkClass, "break-all")}>
                     {siteConfig.email}
                   </a>
                 </li>

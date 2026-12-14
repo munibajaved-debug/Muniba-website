@@ -4,6 +4,15 @@ Newest entries first. Add an entry for every meaningful working session: what ch
 
 ---
 
+## 2026-12-14: Contact email and LinkedIn added
+
+- `src/config/site.ts`: email `munibajaved121@gmail.com` and LinkedIn `https://www.linkedin.com/in/muniba-javed-97291a1a8/` (share-tracking query params stripped).
+- They now render on Contact ("Email me" + "Message me on LinkedIn" buttons, plus the plain address) and in the footer; the contact placeholder disappears automatically. Home `Person` JSON-LD gains `sameAs`.
+- Layout: the Contact page email button uses a short label (a nowrap pill with the full address overflowed at 360px); footer Contact column widened to 3/12 with `break-all` on the address.
+- Still pending: booking link, portrait photos, story, testimonials.
+
+---
+
 ## 2026-12-12: Restyle to match the reference
 
 - Client feedback: the look didn't follow the reference. Tokens now mirror its CSS (colours, Newsreader/Hanken Grotesk/Caveat, type scale, 1480px container, section rhythm, 4px radius, shadow).

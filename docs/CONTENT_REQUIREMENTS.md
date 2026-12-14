@@ -48,13 +48,13 @@ Proposed sitemap (to confirm): **Home, About, Services (or "Work with me"), Cont
 
 For each page:
 
-| Page     | Copy                                                                               | Images                | Status |
-| -------- | ---------------------------------------------------------------------------------- | --------------------- | ------ |
-| Home     | Headline, sub-headline, intro, section copy, CTAs                                  | Hero + section images | 🟨     |
-| About    | Story / bio, credentials, values                                                   | Portraits             | 🟨     |
-| Services | Each service: name, who it's for, outcomes, what's included, price (if shown), CTA | Per service           | ✅     |
-| Contact  | Preferred contact method, booking link, form fields, response time                 | Optional              | 🟨     |
-| Legal    | Privacy policy, terms (supplied or approved by the client)                         | n/a                   | ⬜     |
+| Page     | Copy                                                                                     | Images                | Status |
+| -------- | ---------------------------------------------------------------------------------------- | --------------------- | ------ |
+| Home     | Headline, sub-headline, intro, section copy, CTAs                                        | Hero + section images | 🟨     |
+| About    | Story / bio, credentials, values                                                         | Portraits             | 🟨     |
+| Services | Each service: name, who it's for, outcomes, what's included, price (if shown), CTA       | Per service           | ✅     |
+| Contact  | Preferred contact method, booking link, form fields, response time (email ✅ 2026-12-14) | Optional              | 🟨     |
+| Legal    | Privacy policy, terms (supplied or approved by the client)                               | n/a                   | ⬜     |
 
 ## 5. Social proof (real, verifiable only)
 
@@ -72,7 +72,7 @@ For each page:
 | Booking tool (Calendly, Cal.com, etc.) | ⬜     | URL / embed                              |
 | Contact form destination (email / CRM) | ⬜     |                                          |
 | Newsletter platform + lead magnet      | ⬜     | e.g. Mailchimp, ConvertKit, Kit, Beehiiv |
-| Social profile URLs                    | ⬜     | LinkedIn, Instagram, etc.                |
+| Social profile URLs                    | 🟨     | LinkedIn ✅ (2026-12-14); others if any  |
 | Analytics (GA4, Plausible, etc.)       | ⬜     | Property ID                              |
 | Domain and hosting access              | ⬜     | Registrar, DNS, preferred host           |
 

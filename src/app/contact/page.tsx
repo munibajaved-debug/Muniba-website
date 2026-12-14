@@ -18,7 +18,7 @@ export default function ContactPage() {
   const linkedin = socialLinks.find((s) => s.platform === "linkedin" && s.href);
   const methods = [
     siteConfig.bookingUrl && { label: "Book a call", href: siteConfig.bookingUrl, primary: true },
-    siteConfig.email && { label: `Email ${siteConfig.email}`, href: `mailto:${siteConfig.email}`, primary: false },
+    siteConfig.email && { label: "Email me", href: `mailto:${siteConfig.email}`, primary: false },
     linkedin && { label: "Message me on LinkedIn", href: linkedin.href, primary: false },
   ].filter(Boolean) as { label: string; href: string; primary: boolean }[];
 
@@ -47,6 +47,14 @@ export default function ContactPage() {
                     {m.label}
                   </Button>
                 ))}
+                {siteConfig.email && (
+                  <p className="text-ink-soft">
+                    Or write directly to{" "}
+                    <a href={`mailto:${siteConfig.email}`} className="break-all text-ink underline underline-offset-4">
+                      {siteConfig.email}
+                    </a>
+                  </p>
+                )}
               </div>
             ) : (
               /* PLACEHOLDER: populated automatically once email / booking / LinkedIn are set in src/config/site.ts */

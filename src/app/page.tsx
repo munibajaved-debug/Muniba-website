@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Figure } from "@/components/ui/Figure";
 import { Heading } from "@/components/ui/Heading";
-import { siteConfig } from "@/config/site";
+import { siteConfig, socialLinks } from "@/config/site";
 import { about, analyticsCharts, clients, headlineStats, serviceGroups } from "@/content/site-content";
 import { buildMetadata } from "@/lib/seo";
 
@@ -27,6 +27,7 @@ const personJsonLd = {
   jobTitle: "LinkedIn manager",
   description: siteConfig.description,
   url: siteConfig.url,
+  sameAs: socialLinks.filter((s) => s.href).map((s) => s.href),
 };
 
 export default function HomePage() {
