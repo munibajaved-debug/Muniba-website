@@ -44,8 +44,19 @@ export type ResultStat = {
 export type ServiceGroup = {
   slug: string;
   title: string;
+  /** Intro line on the Services page. */
   summary: string;
+  /** Longer card text on the Home page. */
+  cardBody: string;
+  /** Short tags shown under the Home card. */
+  tags: string[];
   items: { title: string; body: string }[];
+};
+
+/** A titled paragraph: process steps, result notes, client snapshots. */
+export type TextBlock = {
+  title: string;
+  body: string;
 };
 
 export type ClientProfile = {

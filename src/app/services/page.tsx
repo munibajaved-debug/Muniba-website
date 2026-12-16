@@ -5,26 +5,15 @@ import { ServiceGroups } from "@/components/sections/ServiceGroups";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Figure } from "@/components/ui/Figure";
 import { Heading } from "@/components/ui/Heading";
-import { serviceGroups, weeklyReportSample } from "@/content/site-content";
+import { fit, serviceGroups, services, weeklyReportSample } from "@/content/site-content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Services",
   description:
-    "LinkedIn content strategy, content calendars, post writing, connection and event outreach, daily engagement and weekly performance reports.",
+    "LinkedIn content strategy, content calendars, post writing, connection and event outreach, daily engagement and weekly performance reports, run by one person.",
   path: "/services",
 });
-
-const fit = [
-  {
-    title: "Starting from scratch",
-    body: "Starting a profile from scratch? I’ll build the system and run it with you.",
-  },
-  {
-    title: "Already posting",
-    body: "Trying to get more from a profile you already post on? I’ll build the system and run it with you.",
-  },
-];
 
 export default function ServicesPage() {
   return (
@@ -36,7 +25,7 @@ export default function ServicesPage() {
             Everything LinkedIn needs, <em>handled</em>.
           </>
         }
-        lead="From the strategy behind your posts to the report that tells you what worked: one person running the whole system."
+        lead={services.lead}
       />
 
       <Section spacing="tight" container="site">
@@ -50,9 +39,7 @@ export default function ServicesPage() {
             <Heading level={2} id="report-title" className="mt-5">
               You’ll always know <em>what worked, and why</em>.
             </Heading>
-            <p className="mt-6">
-              Every week: impressions, engagement rate, reach and followers, with a short note on what worked and why.
-            </p>
+            <p className="mt-6">{services.reportBody}</p>
           </div>
           <Figure image={weeklyReportSample} sizes="(min-width: 1024px) 55vw, 100vw" className="lg:col-span-7" />
         </div>
@@ -60,7 +47,7 @@ export default function ServicesPage() {
 
       <Section labelledBy="fit-title">
         <Heading level={2} size="h3" id="fit-title">
-          Who it’s for
+          Wherever you’re starting from
         </Heading>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {fit.map((item) => (
@@ -75,7 +62,11 @@ export default function ServicesPage() {
         {/* PLACEHOLDER: packages / pricing, if Muniba wants them shown. */}
       </Section>
 
-      <CtaBand title="Want this running on your profile?" secondary={{ label: "See the results", href: "/results" }} />
+      <CtaBand
+        title="Want this running on your profile?"
+        body={services.ctaBody}
+        secondary={{ label: "See the results", href: "/results" }}
+      />
     </>
   );
 }

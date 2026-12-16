@@ -7,6 +7,8 @@ type HeroProps = {
   /** Headline. Use <s> for the orange strike-through and <em> for the teal highlight. */
   title: ReactNode;
   lead: string;
+  /** Optional small proof line under the lead. */
+  proof?: string;
   primary: { label: string; href: string };
   secondary: { label: string; href: string };
   /** Short handwritten note under the buttons (Caveat). */
@@ -22,7 +24,7 @@ type HeroProps = {
  * devices, lead, orange pill + text-arrow CTA, handwritten note with a scribbled arrow,
  * and a 4:5 portrait frame with a teal slab, rotated sticker and round stamp.
  */
-export function Hero({ title, lead, primary, secondary, note, sticker, stamp }: HeroProps) {
+export function Hero({ title, lead, proof, primary, secondary, note, sticker, stamp }: HeroProps) {
   return (
     <Section spacing="none" container="wide" className="pt-14 pb-20 lg:pt-24 lg:pb-32" labelledBy="hero-title">
       <div className="grid items-end gap-14 xl:grid-cols-12 xl:gap-10">
@@ -35,7 +37,10 @@ export function Hero({ title, lead, primary, secondary, note, sticker, stamp }: 
           </h1>
 
           <div className="mt-8 flex flex-col items-start gap-7 lg:mt-11">
-            <p className="max-w-[42ch] text-lead">{lead}</p>
+            <div className="max-w-[52ch]">
+              <p className="text-lead">{lead}</p>
+              {proof && <p className="mt-4 border-l-2 border-accent pl-4 text-[0.9375rem] text-ink-soft">{proof}</p>}
+            </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               <Button href={primary.href} size="lg">
                 {primary.label}

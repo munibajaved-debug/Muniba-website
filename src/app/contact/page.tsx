@@ -2,15 +2,16 @@ import { Section } from "@/components/layout/Section";
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { ContentPlaceholder } from "@/components/ui/ContentPlaceholder";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { Heading } from "@/components/ui/Heading";
 import { siteConfig, socialLinks } from "@/config/site";
-import { about } from "@/content/site-content";
+import { contact } from "@/content/site-content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "Contact",
   description:
-    "Get in touch with Muniba Javed about managing your LinkedIn, whether you're starting from scratch or want more from a profile you already post on.",
+    "Get in touch with Muniba Javed about managing your LinkedIn. Email or message her directly and hear back within one working day, with no pitch and no pressure.",
   path: "/contact",
 });
 
@@ -31,14 +32,14 @@ export default function ContactPage() {
             Let’s get your LinkedIn <em>running</em>.
           </>
         }
-        lead={about.closing}
+        lead={contact.lead}
       />
 
       <Section spacing="tight" className="pb-24 lg:pb-32" labelledBy="contact-title">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <Heading level={2} size="h3" id="contact-title">
-              Get in touch
+              Two ways to reach me
             </Heading>
             {methods.length > 0 ? (
               <div className="mt-8 flex flex-col items-start gap-4">
@@ -63,17 +64,40 @@ export default function ContactPage() {
                 <code>src/config/site.ts</code> and they appear here and in the footer.
               </ContentPlaceholder>
             )}
+            <p className="mt-8 text-sm text-ink-soft">{contact.location}</p>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8">
+
+          <div className="lg:col-span-6 lg:col-start-7">
             <div className="rounded-card border border-line bg-surface-raised p-8">
-              <Heading level={2} size="h4">
-                Useful to mention
+              <Heading level={2} size="h4" id="template-title">
+                Not sure what to write? Copy this.
               </Heading>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-[0.9375rem]">
-                <li>Your LinkedIn profile link</li>
-                <li>Whether you’re starting from scratch or already posting</li>
-                <li>Your industry and who you want to reach</li>
-              </ul>
+              <pre
+                aria-labelledby="template-title"
+                className="mt-5 rounded-image bg-surface-alt p-5 font-sans text-[0.9375rem] whitespace-pre-wrap text-ink"
+              >
+                {contact.template}
+              </pre>
+              <CopyButton
+                text={contact.template}
+                label="Copy message"
+                copiedLabel="Copied to clipboard"
+                className="mt-5"
+              />
+
+              <Heading level={3} size="h4" className="mt-10">
+                What happens next
+              </Heading>
+              <ol className="mt-4 space-y-4">
+                {contact.nextSteps.map((step, i) => (
+                  <li key={step} className="flex gap-4 text-[0.9375rem]">
+                    <span className="font-display text-h4 leading-none text-accent-deep" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
+import { CaseStudyGallery } from "@/components/sections/CaseStudyGallery";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
@@ -9,16 +10,13 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Figure } from "@/components/ui/Figure";
 import { Heading } from "@/components/ui/Heading";
 import { siteConfig, socialLinks } from "@/config/site";
-import { about, analyticsCharts, clients, headlineStats, serviceGroups } from "@/content/site-content";
+import { analyticsCharts, clients, home, homeChartCaptions, homeStats, serviceGroups } from "@/content/site-content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "LinkedIn management for founders and operators",
   path: "/",
 });
-
-/** Marquee phrases: Muniba's own service names from her portfolio. */
-const marqueeItems = serviceGroups.flatMap((g) => g.items.map((i) => i.title));
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -27,8 +25,12 @@ const personJsonLd = {
   jobTitle: "LinkedIn manager",
   description: siteConfig.description,
   url: siteConfig.url,
+  email: siteConfig.email,
+  address: { "@type": "PostalAddress", addressLocality: "Rawalpindi", addressCountry: "PK" },
   sameAs: socialLinks.filter((s) => s.href).map((s) => s.href),
 };
+
+const homeCharts = analyticsCharts.slice(0, 2).map((chart, i) => ({ ...chart, caption: homeChartCaptions[i] }));
 
 export default function HomePage() {
   return (
@@ -45,17 +47,18 @@ export default function HomePage() {
             </span>
           </>
         }
-        lead={about.intro}
+        lead={home.lead}
+        proof={home.proof}
         primary={siteConfig.primaryCta}
         secondary={{ label: "See the results", href: "/results" }}
-        note="from scratch, or already posting"
-        sticker="LinkedIn manager"
+        note={home.note}
+        sticker={home.sticker}
         stamp="Muniba Javed"
       />
 
-      <Marquee label="What I handle" items={marqueeItems} />
+      <Marquee label="What I handle" items={home.marquee} />
 
-      {/* Intro */}
+      {/* Who I work with */}
       <Section labelledBy="intro-title">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -65,17 +68,34 @@ export default function HomePage() {
             </Heading>
           </div>
           <div className="lg:col-span-6 lg:pt-10">
-            <p className="text-lead">{about.clientsSummary}</p>
-            <Button href="/about" variant="ghost" className="mt-8">
+            <p className="text-lead">{home.clientsSummary}</p>
+            <Button href="/about" variant="secondary" className="mt-8">
               More about me
             </Button>
           </div>
         </div>
       </Section>
 
-      <StatsBand stats={headlineStats} />
+      <StatsBand stats={homeStats} title="What the work has done so far" />
 
-      {/* Services overview */}
+      {/* Featured result */}
+      <Section tone="alt" labelledBy="featured-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <Eyebrow>Featured result</Eyebrow>
+            <Heading level={2} id="featured-title" className="mt-5">
+              From 2,000 followers to one of Pakistan’s top LinkedIn voices.
+            </Heading>
+            <p className="mt-6">{home.featured}</p>
+            <Button href="/results#featured-case-study" variant="secondary" className="mt-8">
+              Read the full story
+            </Button>
+          </div>
+          <CaseStudyGallery className="lg:col-span-7" />
+        </div>
+      </Section>
+
+      {/* What I handle */}
       <Section labelledBy="services-title">
         <div className="max-w-2xl">
           <Eyebrow>What I handle</Eyebrow>
@@ -97,8 +117,8 @@ export default function HomePage() {
                   {group.title}
                 </Link>
               </Heading>
-              <p className="mt-3 text-[0.9375rem]">{group.summary}</p>
-              <p className="mt-auto pt-6 text-sm text-ink-mute">{group.items.map((item) => item.title).join(" · ")}</p>
+              <p className="mt-3 text-[0.9375rem]">{group.cardBody}</p>
+              <p className="mt-auto pt-6 text-sm text-ink-soft">{group.tags.join(" · ")}</p>
             </li>
           ))}
         </ul>
@@ -107,21 +127,21 @@ export default function HomePage() {
         </Button>
       </Section>
 
-      {/* Results teaser */}
+      {/* Results screenshots */}
       <Section tone="alt" labelledBy="results-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <Eyebrow>Results</Eyebrow>
             <Heading level={2} id="results-title" className="mt-5">
-              Growth you can <em>see</em> in the numbers.
+              Don’t take my word for it. <em>Take LinkedIn’s.</em>
             </Heading>
-            <p className="mt-6">Real LinkedIn analytics from accounts I manage, compared with the previous 90 days.</p>
+            <p className="mt-6">{home.resultsBody}</p>
             <Button href="/results" className="mt-8">
               See all results
             </Button>
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
-            {analyticsCharts.slice(0, 2).map((chart) => (
+            {homeCharts.map((chart) => (
               <Figure key={chart.src} image={chart} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
             ))}
           </div>
@@ -130,7 +150,7 @@ export default function HomePage() {
 
       {/* Clients */}
       <Section labelledBy="clients-title">
-        <Eyebrow>Some of the clients I work with</Eyebrow>
+        <Eyebrow>Some of the people I write for</Eyebrow>
         <Heading level={2} size="h3" id="clients-title" className="sr-only">
           Clients
         </Heading>
@@ -138,13 +158,13 @@ export default function HomePage() {
           {clients.map((client) => (
             <li key={client.name} className="bg-surface p-6">
               <p className="font-display text-h4 text-ink">{client.name}</p>
-              <p className="mt-2 text-sm text-ink-mute">{client.industry}</p>
+              <p className="mt-2 text-sm text-ink-soft">{client.industry}</p>
             </li>
           ))}
         </ul>
       </Section>
 
-      <CtaBand secondary={{ label: "Explore services", href: "/services" }} />
+      <CtaBand title={home.ctaTitle} body={home.ctaBody} secondary={{ label: "Explore services", href: "/services" }} />
     </>
   );
 }

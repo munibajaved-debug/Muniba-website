@@ -4,6 +4,21 @@ Newest entries first. Add an entry for every meaningful working session: what ch
 
 ---
 
+## 2026-12-16: Approved website copy applied to every page
+
+- Sources: `Muniba Javed_ Website Copy.docx` (wording for all five pages) and `Muniba LinkedIn Portfolio (1).docx` (adds Umair Shahzad's results and three screenshots). `src/content/site-content.ts` rewritten from them, grouped by page.
+- New sections: Home "Featured result"; Results "Featured case study" (first on the page, `#featured-case-study`), "Across my other client accounts", "Client snapshots"; About "My story" and a 4-step "How I work"; Contact message template with a Copy button and "What happens next". The About story and Results case-study placeholders are gone; the testimonials placeholder stays.
+- Primary CTA label is now "Book a call" (header, hero, CTA bands). It still links to `/contact` because no booking link has been supplied.
+- New components: `sections/CaseStudyGallery` (used on Home and Results), `ui/CopyButton` (client; clipboard + `aria-live` confirmation). `Hero` takes an optional `proof` line; `CtaBand` now requires `title` and `body`; `StatsBand` uses 3 columns when given more than 4 stats. `ServiceGroup` gains `cardBody` and `tags`; new `TextBlock` type.
+- Images: `umair-favikon-ranking.jpg`, `umair-top-posts.jpg`, `umair-new-in-asia-feature.jpg` in `public/images/results/` (converted from PNG, 81–234 KB). The portfolio's six content-planner screenshots are not used: the copy doesn't call for them.
+- Person JSON-LD gains `email` and `address` (Rawalpindi, PK). Meta descriptions rewritten (150–160 chars).
+- Results h1 highlight is split per word: `.hl` is `nowrap`, and "straight from LinkedIn" is wider than a 360px screen.
+- Small text that used `text-ink-mute` in new or rewritten spots uses `text-ink-soft` (mute is below 4.5:1 on oat).
+- Verified: `npm run check` and `npm run build` pass; screenshots of all pages at 1440px and 360px, no horizontal overflow.
+- Still pending: booking link, portraits, logo, testimonials, legal pages.
+
+---
+
 ## 2026-12-14: Contact email and LinkedIn added
 
 - `src/config/site.ts`: email `munibajaved121@gmail.com` and LinkedIn `https://www.linkedin.com/in/muniba-javed-97291a1a8/` (share-tracking query params stripped).

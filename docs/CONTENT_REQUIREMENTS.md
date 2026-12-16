@@ -4,19 +4,19 @@ Everything needed from the client before Phase 2 (build) can begin. **Nothing he
 
 Status key: ⬜ needed · 🟨 partial · ✅ received
 
-**Client:** Muniba Javed. Received so far: `Muniba LinkedIn Portfolio.docx` (2026-12-11).
+**Client:** Muniba Javed. Received so far: `Muniba LinkedIn Portfolio.docx` (2026-12-11); `Muniba Javed_ Website Copy.docx` and an updated `Muniba LinkedIn Portfolio (1).docx` (2026-12-16).
 
 ## 1. Business & positioning
 
-| Item                                                           | Status | Notes                            |
-| -------------------------------------------------------------- | ------ | -------------------------------- |
-| Brand / person name (as it should appear)                      | ✅     |                                  |
-| One-line positioning statement                                 | ✅     | Used in hero, footer, meta       |
-| Target audience / ideal client                                 | ✅     | Shapes copy tone and CTA         |
-| Location / market served                                       | ⬜     | Affects locale, schema, currency |
-| Tone of voice notes (or example writing)                       | ⬜     |                                  |
-| Primary goal of the site (calls, enquiries, sales, newsletter) | 🟨     | Defines the primary CTA          |
-| Competitors or sites they like/dislike                         | ⬜     | Optional                         |
+| Item                                                           | Status | Notes                                                                       |
+| -------------------------------------------------------------- | ------ | --------------------------------------------------------------------------- |
+| Brand / person name (as it should appear)                      | ✅     |                                                                             |
+| One-line positioning statement                                 | ✅     | Used in hero, footer, meta                                                  |
+| Target audience / ideal client                                 | ✅     | Shapes copy tone and CTA                                                    |
+| Location / market served                                       | ✅     | Rawalpindi, Pakistan (GMT+5); clients in North America, the Gulf, Australia |
+| Tone of voice notes (or example writing)                       | ⬜     |                                                                             |
+| Primary goal of the site (calls, enquiries, sales, newsletter) | 🟨     | Defines the primary CTA                                                     |
+| Competitors or sites they like/dislike                         | ⬜     | Optional                                                                    |
 
 ## 2. Brand identity
 
@@ -50,8 +50,8 @@ For each page:
 
 | Page     | Copy                                                                                     | Images                | Status |
 | -------- | ---------------------------------------------------------------------------------------- | --------------------- | ------ |
-| Home     | Headline, sub-headline, intro, section copy, CTAs                                        | Hero + section images | 🟨     |
-| About    | Story / bio, credentials, values                                                         | Portraits             | 🟨     |
+| Home     | Headline, sub-headline, intro, section copy, CTAs (copy ✅ 2026-12-16)                   | Hero portrait pending | 🟨     |
+| About    | Story / bio, credentials, values (copy ✅ 2026-12-16)                                    | Portraits pending     | 🟨     |
 | Services | Each service: name, who it's for, outcomes, what's included, price (if shown), CTA       | Per service           | ✅     |
 | Contact  | Preferred contact method, booking link, form fields, response time (email ✅ 2026-12-14) | Optional              | 🟨     |
 | Legal    | Privacy policy, terms (supplied or approved by the client)                               | n/a                   | ⬜     |
@@ -61,9 +61,9 @@ For each page:
 | Item                                 | Status | Notes                                                                               |
 | ------------------------------------ | ------ | ----------------------------------------------------------------------------------- |
 | Testimonials                         | ⬜     | Quote, full name, role/company, photo (optional), **written permission to publish** |
-| Case studies                         | 🟨     | Client, challenge, approach, results (with real numbers)                            |
+| Case studies                         | ✅     | Client, challenge, approach, results (with real numbers)                            |
 | Stats / credentials                  | ✅     | e.g. years of experience, clients served, awards. Must be accurate                  |
-| Media features / podcasts / speaking | ⬜     | Links for verification                                                              |
+| Media features / podcasts / speaking | 🟨     | Links for verification                                                              |
 
 ## 6. Functionality
 

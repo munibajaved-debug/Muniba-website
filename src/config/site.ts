@@ -1,6 +1,7 @@
 /**
  * Site-wide configuration: brand name, navigation, contact details and
- * social links. Source for client facts: "Muniba LinkedIn Portfolio.docx".
+ * social links. Sources: "Muniba LinkedIn Portfolio (1).docx" and
+ * "Muniba Javed_ Website Copy.docx" (both 2026-12-16).
  *
  * Values marked PLACEHOLDER are not in the supplied material and must be
  * confirmed by the client. Do not invent them.
@@ -25,8 +26,11 @@ export const siteConfig = {
   email: "munibajaved121@gmail.com",
   /** PLACEHOLDER: booking link (Calendly, Cal.com…), if Muniba uses one. */
   bookingUrl: "",
-  /** Primary call to action shown in header and CTA blocks. */
-  primaryCta: { label: "Get in touch", href: "/contact" },
+  /**
+   * Primary call to action shown in header and CTA blocks. Label from the
+   * approved website copy. Points to /contact until bookingUrl is supplied.
+   */
+  primaryCta: { label: "Book a call", href: "/contact" },
 } as const;
 
 export const mainNav: NavItem[] = [

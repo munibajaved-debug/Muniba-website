@@ -1,17 +1,16 @@
 import { Section } from "@/components/layout/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
-import { ContentPlaceholder } from "@/components/ui/ContentPlaceholder";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heading } from "@/components/ui/Heading";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { about, industries, serviceGroups } from "@/content/site-content";
+import { about, industries, processSteps } from "@/content/site-content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "About",
   description:
-    "Muniba Javed manages LinkedIn for founders and operators across personal branding, AI training, facilities management tech, DTC and relationship tech.",
+    "Muniba Javed runs LinkedIn for founders and operators: strategy, writing, outreach and weekly reporting. Based in Rawalpindi, working with clients worldwide.",
   path: "/about",
 });
 
@@ -25,10 +24,10 @@ export default function AboutPage() {
             I’m Muniba Javed. I keep founders <em>visible</em> on LinkedIn.
           </>
         }
-        lead={about.intro}
+        lead={about.lead}
       />
 
-      <Section spacing="tight" labelledBy="story-title">
+      <Section spacing="tight" labelledBy="work-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             {/* PLACEHOLDER: portrait of Muniba */}
@@ -36,8 +35,8 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-7 lg:pt-6">
             <Eyebrow>Who I work with</Eyebrow>
-            <Heading level={2} id="story-title" className="mt-5">
-              Very different fields, <em>one shared problem</em>.
+            <Heading level={2} id="work-title" className="mt-5">
+              Five industries, <em>one shared problem</em>.
             </Heading>
             <p className="mt-6 text-lead">{about.clientsSummary}</p>
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Client industries">
@@ -47,11 +46,24 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-            {/* PLACEHOLDER: Muniba's background story. Not in the supplied material. */}
-            <ContentPlaceholder title="Muniba’s story" className="mt-10">
-              Background, how she started managing LinkedIn, what she believes about the platform, and where she’s
-              based. To be supplied by Muniba.
-            </ContentPlaceholder>
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="story-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <Eyebrow>My story</Eyebrow>
+            <Heading level={2} id="story-title" className="mt-5">
+              How I got here
+            </Heading>
+          </div>
+          <div className="space-y-6 lg:col-span-7 lg:col-start-6 lg:pt-3">
+            {about.story.map((paragraph, i) => (
+              <p key={i} className={i === 0 ? "text-lead" : undefined}>
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </Section>
@@ -60,24 +72,28 @@ export default function AboutPage() {
         <div className="max-w-2xl">
           <Eyebrow>How I work</Eyebrow>
           <Heading level={2} id="approach-title" className="mt-5">
-            I build the system, then <em>run it with you</em>.
+            Here’s what working with me <em>looks like</em>.
           </Heading>
-          <p className="mt-6 text-lead">{about.closing}</p>
+          <p className="mt-6 text-lead">{about.processBody}</p>
         </div>
         <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceGroups.map((group, i) => (
-            <li key={group.slug} className="border-t-2 border-accent pt-6">
+          {processSteps.map((step, i) => (
+            <li key={step.title} className="border-t-2 border-accent pt-6">
               <p className="text-eyebrow font-semibold text-accent-deep uppercase">Step {i + 1}</p>
               <Heading level={3} size="h4" className="mt-3">
-                {group.title}
+                {step.title}
               </Heading>
-              <p className="mt-2 text-[0.9375rem]">{group.summary}</p>
+              <p className="mt-2 text-[0.9375rem]">{step.body}</p>
             </li>
           ))}
         </ol>
       </Section>
 
-      <CtaBand secondary={{ label: "See the results", href: "/results" }} />
+      <CtaBand
+        title="Let’s talk about your LinkedIn."
+        body={about.ctaBody}
+        secondary={{ label: "See the results", href: "/results" }}
+      />
     </>
   );
 }

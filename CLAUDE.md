@@ -16,7 +16,7 @@ Read this file **before every development task** in this repository. Then read t
 
 A premium, conversion-focused **personal-brand website** for a client (details pending). Its quality and structural benchmark is **rachellounds.com.au**: editorial typography, photography-led, warm and calm, clear "book a call" style conversion path. At the client's request the **visual style matches the benchmark** (palette, fonts, layout devices); its copy, logo and photos are never used.
 
-**Client:** Muniba Javed, who manages LinkedIn for founders and operators. **Source of truth for facts:** `Muniba LinkedIn Portfolio.docx`, mapped into `src/content/site-content.ts`.
+**Client:** Muniba Javed, who manages LinkedIn for founders and operators. **Source of truth:** `Muniba Javed_ Website Copy.docx` (approved wording for every page) and `Muniba LinkedIn Portfolio (1).docx` (facts and screenshots), both supplied 2026-12-16 and mapped into `src/content/site-content.ts`. Use the approved wording as written.
 
 **Current phase:** All five pages (Home, About, Services, Results, Contact) are built from the portfolio. The remaining gaps are marked with `<ImagePlaceholder>` / `<ContentPlaceholder>` and listed in `docs/CONTENT_REQUIREMENTS.md`. Never fill them with invented content.
 

@@ -29,8 +29,8 @@ src/
     globals.css           Imports Tailwind + theme + base
   components/
     layout/               Site chrome & structural primitives: Header, Footer, Container, Section, SkipLink
-    sections/             Page sections (Hero, Offers, Testimonials…), built in Phase 2
-    ui/                   Small reusable primitives: Button, Heading, Eyebrow, ImagePlaceholder
+    sections/             Page sections: Hero, Marquee, StatsBand, ServiceGroups, ClientList, CaseStudyGallery, PageHero, CtaBand
+    ui/                   Small reusable primitives: Button, Heading, Eyebrow, Figure, CopyButton (client), ImagePlaceholder, ContentPlaceholder
   config/
     site.ts               Brand name, nav, social links, primary CTA, URL, indexing flag
     fonts.ts              Font loading (swap brand fonts here)
@@ -92,10 +92,11 @@ Vercel is the natural fit (zero-config Next.js, preview deployments per branch).
 
 ## Known decisions & trade-offs
 
-| Decision                                           | Reason                                                                                                                       |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Kept Cache Components on (scaffold default)        | It is the framework's forward direction and gives static shells. Cost: non-deterministic values need `"use cache"`/Suspense. |
-| No animation library                               | CSS transitions plus one IntersectionObserver hook cover the design's motion needs                                           |
-| Text wordmark in header                            | No logo yet; swap for the real asset in Phase 2                                                                              |
-| Provisional Google Fonts                           | Keeps the build realistic; trivially swappable in one file                                                                   |
-| Header blur disabled while the mobile menu is open | `backdrop-filter` creates a containing block that collapses `position: fixed` children                                       |
+| Decision                                           | Reason                                                                                                                         |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Kept Cache Components on (scaffold default)        | It is the framework's forward direction and gives static shells. Cost: non-deterministic values need `"use cache"`/Suspense.   |
+| No animation library                               | CSS transitions plus one IntersectionObserver hook cover the design's motion needs                                             |
+| "Book a call" links to /contact                    | Approved copy uses "Book a call"; no booking URL yet. Set `bookingUrl` in `site.ts` and point `primaryCta` at it when supplied |
+| Text wordmark in header                            | No logo yet; swap for the real asset in Phase 2                                                                                |
+| Provisional Google Fonts                           | Keeps the build realistic; trivially swappable in one file                                                                     |
+| Header blur disabled while the mobile menu is open | `backdrop-filter` creates a containing block that collapses `position: fixed` children                                         |
