@@ -236,11 +236,12 @@ export const caseStudyImages = {
     caption: "His top five posts each passed 110,000 impressions, with 73 to 142 comments each.",
   },
   feature: {
-    src: "/images/results/umair-new-in-asia-feature.jpg",
-    width: 1844,
-    height: 1712,
-    alt: "New in Asia article, October 9, 2025: Top 10 Voices You Should Follow in Pakistan (2025 Edition).",
-    caption: "New in Asia, October 2025",
+    /* Banner cropped from the portfolio's screenshot of the article (newinasia.com, October 9, 2025). */
+    src: "/images/results/umair-new-in-asia-banner.jpg",
+    width: 1390,
+    height: 984,
+    alt: "New in Asia Top Voices Series banner: portraits of ten LinkedIn voices, including Umair Shahzad, under the title 10 Top Voices You Should Follow in Pakistan (2025).",
+    caption: "New in Asia: 10 Top Voices You Should Follow in Pakistan, October 2025",
   },
 } satisfies Record<string, ImageAsset>;
 
