@@ -4,6 +4,15 @@ Newest entries first. Add an entry for every meaningful working session: what ch
 
 ---
 
+## 2026-12-17 (late night): Services cards, bigger photos, no numbering
+
+- Feedback: the thumbnail was too small, the right side of each card looked empty, and the 01–04 numbering should go.
+- Each service card is now a full-height photo (5 of 12 columns on desktop, 16:10 on top on mobile) beside the content: icon + title, summary, "included" chips, then the individual service cards. The photo alternates left/right down the page and zooms slightly on hover.
+- Removed all numbering: the jump-nav numbers, "Service 0X" label, the large background numeral and the "01.1" item indexes. The dark ink panel is gone; cards use the paper surface.
+- Verified: check and build pass; screenshotted at 1440 and 390.
+
+---
+
 ## 2026-12-17 (night): Services thumbnails
 
 - Request: add thumbnails to the four service cards; temporary Unsplash stock approved as a stand-in.
