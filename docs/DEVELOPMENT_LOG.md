@@ -4,6 +4,16 @@ Newest entries first. Add an entry for every meaningful working session: what ch
 
 ---
 
+## 2026-12-17 (night): Services thumbnails
+
+- Request: add thumbnails to the four service cards; temporary Unsplash stock approved as a stand-in.
+- Each dark service panel now opens with a 2:1 thumbnail, the orange icon disc overlapping its corner; the image zooms slightly on card hover. Item cards are vertically centred beside the taller panel.
+- `ServiceGroup` gains `thumbnail?: ImageAsset` and `thumbnailLabel`. Until `thumbnail` is set, a labelled `ImagePlaceholder` shows instead (marked PLACEHOLDER).
+- Stock photos (Unsplash License: Walls.io, Blake Wisz, Jakob Dalbjörn, Luke Chesser) downloaded by the user, resized to 1800×1200 (98–271 KB) in `public/images/services/`, and set as `thumbnail` in `serviceGroups`. Marked PLACEHOLDER; replace with Muniba's own photos before launch.
+- Verified: check passes; screenshotted at 1440 and 390.
+
+---
+
 ## 2026-12-17 (evening): Services page service cards
 
 - Feedback: the Services list read as plain text and didn't look like a services menu.

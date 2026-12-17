@@ -111,6 +111,14 @@ export const services = {
 export const serviceGroups: ServiceGroup[] = [
   {
     slug: "strategy",
+    // PLACEHOLDER: temporary Unsplash stock (Walls.io), replace with Muniba's own photo before launch.
+    thumbnail: {
+      src: "/images/services/strategy.jpg",
+      width: 1800,
+      height: 1200,
+      alt: "Planner page with “Content strategy” handwritten under Friday",
+    },
+    thumbnailLabel: "Planner and notebook on a desk, content plan in progress",
     title: "Strategy & planning",
     summary: "A clear plan for what you’ll say, who it’s for and when it goes out.",
     cardBody:
@@ -129,6 +137,14 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     slug: "content",
+    // PLACEHOLDER: temporary Unsplash stock (Blake Wisz), replace with Muniba's own photo before launch.
+    thumbnail: {
+      src: "/images/services/content.jpg",
+      width: 1800,
+      height: 1200,
+      alt: "Overhead view of hands typing on a laptop",
+    },
+    thumbnailLabel: "Writing a post on a laptop",
     title: "Writing & publishing",
     summary: "Posts that sound like you, published on schedule.",
     cardBody:
@@ -143,6 +159,14 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     slug: "growth",
+    // PLACEHOLDER: temporary Unsplash stock (Jakob Dalbjörn), replace with Muniba's own photo before launch.
+    thumbnail: {
+      src: "/images/services/growth.jpg",
+      width: 1800,
+      height: 1200,
+      alt: "A crowded indoor event in a hall with arched windows",
+    },
+    thumbnailLabel: "People talking at a conference or networking event",
     title: "Outreach & engagement",
     summary: "Getting your posts in front of the people you want to reach.",
     cardBody:
@@ -165,6 +189,14 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     slug: "reporting",
+    // PLACEHOLDER: temporary Unsplash stock (Luke Chesser), replace with Muniba's own photo before launch.
+    thumbnail: {
+      src: "/images/services/reporting.jpg",
+      width: 1800,
+      height: 1200,
+      alt: "Analytics charts and metrics on a laptop screen",
+    },
+    thumbnailLabel: "Analytics charts on a laptop screen",
     title: "Reporting",
     summary: "Knowing what worked, and why.",
     cardBody: "A short weekly report showing what moved, what didn’t and what we’ll change next.",

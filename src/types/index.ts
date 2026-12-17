@@ -51,6 +51,10 @@ export type ServiceGroup = {
   /** Short tags shown under the Home card. */
   tags: string[];
   items: { title: string; body: string }[];
+  /** Services page thumbnail. PLACEHOLDER: temporary stock until Muniba's own photos arrive. */
+  thumbnail?: ImageAsset;
+  /** What the thumbnail should show; used for the placeholder until `thumbnail` is set. */
+  thumbnailLabel: string;
 };
 
 /** A titled paragraph: process steps, result notes, client snapshots. */

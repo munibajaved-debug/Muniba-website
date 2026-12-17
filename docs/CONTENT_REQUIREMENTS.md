@@ -31,14 +31,14 @@ Status key: ⬜ needed · 🟨 partial · ✅ received
 
 ## 3. Photography & imagery
 
-| Item                                          | Status | Notes                                             |
-| --------------------------------------------- | ------ | ------------------------------------------------- |
-| Hero portrait                                 | ⬜     | High-res, portrait orientation, room for cropping |
-| Additional portraits / lifestyle shots (6–12) | ⬜     | Varied settings; consistent lighting              |
-| Workspace / environment / detail shots        | ⬜     | Optional                                          |
-| Images for each service/offer                 | ⬜     |                                                   |
-| Press / "featured in" logos                   | ⬜     | Only where genuinely featured; SVG/PNG            |
-| Photo credits required?                       | ⬜     |                                                   |
+| Item                                          | Status | Notes                                                                                                                                                              |
+| --------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hero portrait                                 | ⬜     | High-res, portrait orientation, room for cropping                                                                                                                  |
+| Additional portraits / lifestyle shots (6–12) | ⬜     | Varied settings; consistent lighting                                                                                                                               |
+| Workspace / environment / detail shots        | ⬜     | Optional                                                                                                                                                           |
+| Images for each service/offer                 | 🟨     | 4 Services thumbnails (`public/images/services/<slug>.jpg`, 2:1). Temporary Unsplash stock allowed (client OK 2026-12-17); replace with Muniba's own before launch |
+| Press / "featured in" logos                   | ⬜     | Only where genuinely featured; SVG/PNG                                                                                                                             |
+| Photo credits required?                       | ⬜     |                                                                                                                                                                    |
 
 Originals at full resolution (JPG/PNG/HEIC are fine); we handle optimisation. Confirm usage rights for every image.
 

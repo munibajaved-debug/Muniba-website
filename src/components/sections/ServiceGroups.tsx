@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Heading } from "@/components/ui/Heading";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import type { ServiceGroup } from "@/types";
@@ -42,7 +44,7 @@ export function ServiceGroups({ groups }: { groups: ServiceGroup[] }) {
             as="li"
             key={group.slug}
             id={group.slug}
-            className="grid overflow-hidden rounded-card border border-line bg-surface-raised lg:grid-cols-12"
+            className="group/card grid overflow-hidden rounded-card border border-line bg-surface-raised lg:grid-cols-12"
           >
             {/* Group panel */}
             <div className="relative isolate overflow-hidden bg-ink p-8 text-on-ink-soft sm:p-10 lg:col-span-5 lg:p-12">
@@ -52,15 +54,31 @@ export function ServiceGroups({ groups }: { groups: ServiceGroup[] }) {
               >
                 {pad(i + 1)}
               </span>
-              <div className="flex items-center gap-4">
-                <span className="grid size-14 place-items-center rounded-pill bg-accent text-on-accent">
+              <div className="relative">
+                <div className="overflow-hidden rounded-image">
+                  {group.thumbnail ? (
+                    // PLACEHOLDER: temporary stock photo until Muniba's own images arrive.
+                    <Image
+                      src={group.thumbnail.src}
+                      width={group.thumbnail.width}
+                      height={group.thumbnail.height}
+                      alt={group.thumbnail.alt}
+                      sizes="(min-width: 1024px) 34vw, 100vw"
+                      className="aspect-[2/1] w-full object-cover transition-transform duration-700 ease-out-soft group-hover/card:scale-105"
+                    />
+                  ) : (
+                    // PLACEHOLDER: service thumbnail.
+                    <ImagePlaceholder label={group.thumbnailLabel} ratio="2 / 1" className="border-on-ink-line" />
+                  )}
+                </div>
+                <span className="absolute -bottom-7 left-6 grid size-14 place-items-center rounded-pill bg-accent text-on-accent ring-4 ring-ink">
                   <ServiceIcon slug={group.slug} className="size-7" />
                 </span>
-                <p className="text-eyebrow font-semibold tracking-[var(--text-eyebrow--letter-spacing)] text-on-ink-soft uppercase">
-                  Service {pad(i + 1)}
-                </p>
               </div>
-              <Heading level={2} size="h3" className="mt-8 text-on-ink">
+              <p className="mt-12 text-eyebrow font-semibold tracking-[var(--text-eyebrow--letter-spacing)] text-on-ink-soft uppercase">
+                Service {pad(i + 1)}
+              </p>
+              <Heading level={2} size="h3" className="mt-4 text-on-ink">
                 {group.title}
               </Heading>
               <p className="mt-4 max-w-md text-lead">{group.summary}</p>
@@ -74,7 +92,7 @@ export function ServiceGroups({ groups }: { groups: ServiceGroup[] }) {
             </div>
 
             {/* Individual services */}
-            <ul className="grid content-start gap-4 p-6 sm:grid-cols-2 sm:p-8 lg:col-span-7 lg:p-10">
+            <ul className="grid content-center gap-4 p-6 sm:grid-cols-2 sm:p-8 lg:col-span-7 lg:p-10">
               {group.items.map((item, j) => (
                 <li
                   key={item.title}
