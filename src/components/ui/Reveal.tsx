@@ -11,6 +11,7 @@ type RevealProps = {
   /** Stagger delay in milliseconds. */
   delay?: number;
   className?: string;
+  id?: string;
 };
 
 const noopSubscribe = () => () => {};
@@ -21,7 +22,7 @@ const noopSubscribe = () => () => {};
  * hydration, so content never stays hidden if JavaScript is slow or fails.
  * Reduced motion: shown at once (base.css).
  */
-export function Reveal({ children, as: Tag = "div", delay = 0, className }: RevealProps) {
+export function Reveal({ children, as: Tag = "div", delay = 0, className, id }: RevealProps) {
   const { ref, inView } = useInView<HTMLElement>();
   const hydrated = useSyncExternalStore(
     noopSubscribe,
@@ -31,6 +32,7 @@ export function Reveal({ children, as: Tag = "div", delay = 0, className }: Reve
   return (
     <Tag
       ref={ref}
+      id={id}
       className={cn(hydrated && "reveal", (!hydrated || inView) && "is-visible", className)}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >

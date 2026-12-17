@@ -4,6 +4,25 @@ Newest entries first. Add an entry for every meaningful working session: what ch
 
 ---
 
+## 2026-12-17 (evening): Services page service cards
+
+- Feedback: the Services list read as plain text and didn't look like a services menu.
+- `ServiceGroups` rebuilt: a jump nav of pill links (icon + number + name) to each group, then one card per group. Left: dark ink panel with an orange icon disc, "Service 0X" label, title, summary, "included" chips and a faint oversized number. Right: each service as its own card (check marker, "01.1" index, title, body) that lifts with an orange top rule on hover; an odd last card spans both columns so single-service groups don't leave a gap. Groups reveal on scroll.
+- New: `ui/ServiceIcon` (line icons keyed by group slug). `Reveal` accepts `id` so it can be an anchor target.
+- No copy changed; all text still comes from `serviceGroups`.
+- Verified: screenshotted in Chrome at 1440 and 390; check passes.
+
+---
+
+## 2026-12-17 (later): Compact footer, uncropped New in Asia banner
+
+- Feedback: the footer was far too tall; the New in Asia image cut faces off at the bottom.
+- Footer is now compact (about 290px on desktop, was about 1,070px): wordmark and tagline, nav links separated by small orange dots, email and a round LinkedIn button; bottom row with copyright, location and a round back-to-top button. The oversized wordmark and the footer "Book a call" are gone (the CTA band above already has it). One row from `xl`; below that the nav and contact share a row; on phones the nav is a 3-column grid.
+- New in Asia: replaced the 16:9 crop with `umair-new-in-asia-banner.jpg`, the article's banner cropped from the portfolio screenshot (all ten portraits and the title visible). The old `umair-new-in-asia-feature.jpg` and the unused `Figure` `crop` prop were removed.
+- Verified: footer and featured section screenshotted in real Chrome at 1440/1280/1024/768/360, no horizontal overflow; check and build pass.
+
+---
+
 ## 2026-12-17: Design pass on Home sections and footer (client feedback)
 
 - Feedback: footer and client list looked plain/off-design; featured result had a huge image beside an empty text column; stats band should animate; "Who I work with" needed to look more polished.

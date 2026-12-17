@@ -236,9 +236,11 @@ Structure inspired by the benchmark's conversion flow. Final sections depend on 
 
 ## Changelog
 
-| Date       | Change                                                                                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-12-11 | Initial provisional design system created from reference analysis (Phase 1).                                                                                             |
-| 2026-12-12 | Restyled to match the reference: palette, fonts, buttons, hero devices, marquee, CTA band, footer.                                                                       |
-| 2026-12-17 | Footer rebuilt (columns, CTA, oversized wordmark); client monogram cards; count-up stats with staggered reveal; fields card with teal slab; sticky featured-result text. |
-| 2026-12-16 | Hero proof line (orange left rule); case-study gallery; copyable message template on Contact. Long highlights split per word so they can wrap on mobile.                 |
+| Date       | Change                                                                                                                                                                                                         |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-11 | Initial provisional design system created from reference analysis (Phase 1).                                                                                                                                   |
+| 2026-12-12 | Restyled to match the reference: palette, fonts, buttons, hero devices, marquee, CTA band, footer.                                                                                                             |
+| 2026-12-17 | Compact one-row footer (dot-separated nav, round LinkedIn and back-to-top buttons).                                                                                                                            |
+| 2026-12-17 | Services page: jump-nav pills and service cards (ink panel with orange icon disc + light item cards, hover lift with orange top rule).                                                                         |
+| 2026-12-17 | Footer rebuilt (columns, CTA, oversized wordmark, later replaced by the compact footer); client monogram cards; count-up stats with staggered reveal; fields card with teal slab; sticky featured-result text. |
+| 2026-12-16 | Hero proof line (orange left rule); case-study gallery; copyable message template on Contact. Long highlights split per word so they can wrap on mobile.                                                       |
