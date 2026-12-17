@@ -28,6 +28,15 @@ export const home = {
   ],
   clientsSummary:
     "My clients include an AI trainer working with companies across the US and Canada, a facilities management tech company whose platform runs in hospitals and airports across the GCC, a subscription consultancy for DTC brands, a relationship-tech startup, and the founder of a LinkedIn branding agency. Their industries have almost nothing in common, but they all had the same problem: plenty worth saying on LinkedIn and no time to say it consistently.",
+  /** The five client fields named in `clientsSummary`, as a list for the Home card. */
+  fields: [
+    { title: "AI training", detail: "Companies across the US and Canada" },
+    { title: "Facilities management tech", detail: "Hospitals and airports across the GCC" },
+    { title: "DTC subscription commerce", detail: "A subscription consultancy for DTC brands" },
+    { title: "Relationship tech", detail: "An early-stage relationship-tech startup" },
+    { title: "Personal branding", detail: "The founder of a LinkedIn branding agency" },
+  ],
+  fieldsNote: "plenty to say, no time to say it",
   featured:
     "I worked with Umair Shahzad, a startup professional and venture builder in Pakistan, to build his personal brand on LinkedIn. His audience grew from around 2,000 to 35,000 followers, his posts passed 3.6 million views, and his top five posts each reached more than 110,000 impressions. In May 2025, Favikon ranked him #89 among the Top 200 most influential Voices in Venture Capital on LinkedIn worldwide, and #5 in Venture Capital in Pakistan. In October 2025, New in Asia named him one of the 10 Top Voices You Should Follow in Pakistan.",
   resultsBody:

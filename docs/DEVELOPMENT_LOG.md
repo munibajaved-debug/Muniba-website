@@ -4,6 +4,20 @@ Newest entries first. Add an entry for every meaningful working session: what ch
 
 ---
 
+## 2026-12-17: Design pass on Home sections and footer (client feedback)
+
+- Feedback: footer and client list looked plain/off-design; featured result had a huge image beside an empty text column; stats band should animate; "Who I work with" needed to look more polished.
+- Footer rebuilt: wordmark, tagline and location; Explore and Contact columns (email, LinkedIn with icon, "Book a call"); back-to-top; oversized pale wordmark cropped at the bottom edge.
+- Home client list is now `ClientCards`: monogram avatar (orange / teal / ink), name, industry, LinkedIn link; card lifts on hover; staggered reveal. Results keeps the detailed `ClientList`.
+- Featured result: text column is sticky on desktop and gains Umair's four stats; the New in Asia image is cropped to 16:9 (`Figure` `crop` prop) so the gallery no longer towers over the text.
+- Stats band: numbers count up from zero when scrolled into view (`ui/CountUp`), items rise in one after another and the orange rule draws in. 4-stat bands go 2 columns until `xl`; figure size capped so "193% & 221%" never leaves its column.
+- "Who I work with": the five client fields as a numbered card with the hero's teal slab behind it and a handwritten note. Field list in `home.fields`, worded from the approved copy.
+- New: `ui/CountUp`, `ui/Reveal`, `ui/ScribbleArrow` (moved out of Hero), `sections/ClientCards`.
+- `Reveal` is progressive: server HTML is visible; hiding starts only after hydration, so nothing stays hidden without JavaScript. `CountUp` renders the final value on the server and for reduced motion; screen readers always get the final value.
+- Verified in real Chrome (playwright-core from the scratchpad, not a project dependency): count-up reaches the real values; with JS disabled stats are visible; no horizontal overflow and no stat overflowing its column at 360/390/768/1024/1280/1440 on Home and Results. `npm run check` and `npm run build` pass.
+
+---
+
 ## 2026-12-16: Approved website copy applied to every page
 
 - Sources: `Muniba Javed_ Website Copy.docx` (wording for all five pages) and `Muniba LinkedIn Portfolio (1).docx` (adds Umair Shahzad's results and three screenshots). `src/content/site-content.ts` rewritten from them, grouped by page.

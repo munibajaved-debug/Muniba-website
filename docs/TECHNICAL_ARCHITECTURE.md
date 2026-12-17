@@ -29,8 +29,9 @@ src/
     globals.css           Imports Tailwind + theme + base
   components/
     layout/               Site chrome & structural primitives: Header, Footer, Container, Section, SkipLink
-    sections/             Page sections: Hero, Marquee, StatsBand, ServiceGroups, ClientList, CaseStudyGallery, PageHero, CtaBand
-    ui/                   Small reusable primitives: Button, Heading, Eyebrow, Figure, CopyButton (client), ImagePlaceholder, ContentPlaceholder
+    sections/             Page sections: Hero, Marquee, StatsBand, ServiceGroups, ClientList, ClientCards, CaseStudyGallery, PageHero, CtaBand
+    ui/                   Small reusable primitives: Button, Heading, Eyebrow, Figure, ScribbleArrow, ImagePlaceholder, ContentPlaceholder;
+                          client: CopyButton, CountUp, Reveal (progressive: visible without JS)
   config/
     site.ts               Brand name, nav, social links, primary CTA, URL, indexing flag
     fonts.ts              Font loading (swap brand fonts here)

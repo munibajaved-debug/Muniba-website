@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 import { CaseStudyGallery } from "@/components/sections/CaseStudyGallery";
+import { ClientCards } from "@/components/sections/ClientCards";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
@@ -9,8 +10,17 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Figure } from "@/components/ui/Figure";
 import { Heading } from "@/components/ui/Heading";
+import { ScribbleArrow } from "@/components/ui/ScribbleArrow";
 import { siteConfig, socialLinks } from "@/config/site";
-import { analyticsCharts, clients, home, homeChartCaptions, homeStats, serviceGroups } from "@/content/site-content";
+import {
+  analyticsCharts,
+  caseStudy,
+  clients,
+  home,
+  homeChartCaptions,
+  homeStats,
+  serviceGroups,
+} from "@/content/site-content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -60,18 +70,47 @@ export default function HomePage() {
 
       {/* Who I work with */}
       <Section labelledBy="intro-title">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
             <Eyebrow>Who I work with</Eyebrow>
             <Heading level={2} id="intro-title" className="mt-5">
               Different fields. The same <em>missing hours</em>.
             </Heading>
-          </div>
-          <div className="lg:col-span-6 lg:pt-10">
-            <p className="text-lead">{home.clientsSummary}</p>
+            <p className="mt-7">{home.clientsSummary}</p>
             <Button href="/about" variant="secondary" className="mt-8">
               More about me
             </Button>
+          </div>
+
+          <div className="relative isolate lg:col-span-6 lg:col-start-7">
+            <p className="mb-4 flex items-start justify-end gap-2 text-accent-deep">
+              <span className="-rotate-2 font-hand text-[1.45rem] leading-[1.1]">{home.fieldsNote}</span>
+              <ScribbleArrow className="mt-3 -scale-x-100 rotate-[60deg]" />
+            </p>
+            {/* Teal slab offset behind the card, echoing the hero photo */}
+            <div
+              aria-hidden="true"
+              className="absolute -right-[4%] -bottom-[6%] -z-10 h-[60%] w-[55%] rounded-image bg-support"
+            />
+            <ol
+              aria-label="Fields my clients work in"
+              className="divide-y divide-line rounded-card border border-line bg-surface-raised shadow-soft"
+            >
+              {home.fields.map((field, i) => (
+                <li
+                  key={field.title}
+                  className="grid grid-cols-[auto_1fr] items-baseline gap-x-5 px-6 py-5 transition-colors hover:bg-surface sm:px-8"
+                >
+                  <span aria-hidden="true" className="font-display text-h4 text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>
+                    <span className="block font-display text-h4 text-ink">{field.title}</span>
+                    <span className="mt-1 block text-sm text-ink-soft">{field.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </Section>
@@ -81,13 +120,23 @@ export default function HomePage() {
       {/* Featured result */}
       <Section tone="alt" labelledBy="featured-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <Eyebrow>Featured result</Eyebrow>
             <Heading level={2} id="featured-title" className="mt-5">
               From 2,000 followers to one of Pakistan’s top LinkedIn voices.
             </Heading>
             <p className="mt-6">{home.featured}</p>
-            <Button href="/results#featured-case-study" variant="secondary" className="mt-8">
+            <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-6">
+              {caseStudy.stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col border-t-2 border-accent pt-3">
+                  <dt className="order-2 mt-1 text-sm text-ink-soft">{stat.label}</dt>
+                  <dd className="order-1 font-display text-h3 font-semibold text-ink [font-variant-numeric:lining-nums]">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <Button href="/results#featured-case-study" variant="secondary" className="mt-9">
               Read the full story
             </Button>
           </div>
@@ -154,14 +203,9 @@ export default function HomePage() {
         <Heading level={2} size="h3" id="clients-title" className="sr-only">
           Clients
         </Heading>
-        <ul className="mt-8 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
-          {clients.map((client) => (
-            <li key={client.name} className="bg-surface p-6">
-              <p className="font-display text-h4 text-ink">{client.name}</p>
-              <p className="mt-2 text-sm text-ink-soft">{client.industry}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10">
+          <ClientCards clients={clients} />
+        </div>
       </Section>
 
       <CtaBand title={home.ctaTitle} body={home.ctaBody} secondary={{ label: "Explore services", href: "/services" }} />

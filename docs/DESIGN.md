@@ -236,8 +236,9 @@ Structure inspired by the benchmark's conversion flow. Final sections depend on 
 
 ## Changelog
 
-| Date       | Change                                                                                                                                                   |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-11 | Initial provisional design system created from reference analysis (Phase 1).                                                                             |
-| 2026-12-12 | Restyled to match the reference: palette, fonts, buttons, hero devices, marquee, CTA band, footer.                                                       |
-| 2026-12-16 | Hero proof line (orange left rule); case-study gallery; copyable message template on Contact. Long highlights split per word so they can wrap on mobile. |
+| Date       | Change                                                                                                                                                                   |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-11 | Initial provisional design system created from reference analysis (Phase 1).                                                                                             |
+| 2026-12-12 | Restyled to match the reference: palette, fonts, buttons, hero devices, marquee, CTA band, footer.                                                                       |
+| 2026-12-17 | Footer rebuilt (columns, CTA, oversized wordmark); client monogram cards; count-up stats with staggered reveal; fields card with teal slab; sticky featured-result text. |
+| 2026-12-16 | Hero proof line (orange left rule); case-study gallery; copyable message template on Contact. Long highlights split per word so they can wrap on mobile.                 |

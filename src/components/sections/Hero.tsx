@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { ScribbleArrow } from "@/components/ui/ScribbleArrow";
 
 type HeroProps = {
   /** Headline. Use <s> for the orange strike-through and <em> for the teal highlight. */
@@ -81,14 +82,5 @@ export function Hero({ title, lead, proof, primary, secondary, note, sticker, st
         </div>
       </div>
     </Section>
-  );
-}
-
-function ScribbleArrow() {
-  return (
-    <svg width="44" height="30" viewBox="0 0 44 30" fill="none" aria-hidden="true" className="-mt-1 shrink-0">
-      <path d="M42 26c-10 2-22 1-30-6C8 17 5 12 4 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M1 10l3-6 5 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
